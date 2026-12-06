@@ -1,6 +1,6 @@
 status=success
-verified_at=2026-11-10T22:18:00Z
-source_sha=aade4e05792a6056d8eb6d788292359b2cc8a292
+verified_at=2026-12-06T23:18:01Z
+source_sha=3ae234d2aac06afc116c210ac9f77d9cc4b4cde0
 hero_tiered_mockup=present
 after_work_tiered_mockup=present
 after_work_small_text=removed
