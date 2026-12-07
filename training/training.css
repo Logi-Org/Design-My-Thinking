@@ -74,8 +74,10 @@
   margin: auto;
 }
 
-.training-hero--overview .tiered-art-canvas {
-  max-height: none;
+.training-hero-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .training-caption {
