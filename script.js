@@ -289,6 +289,8 @@
   const pathname = window.location.pathname.toLowerCase();
   const path = (pathname.split('/').pop() || '').toLowerCase();
   const isHome = pathname === '/' || pathname === '/index.html';
+  const isTrainingOverview = ['/training', '/training/', '/training/index.html'].includes(pathname);
+  const isTrainingCourse = !isTrainingOverview && pathname.startsWith('/training/');
   const isMusings = pathname === '/musings.html' || pathname === '/musings' || pathname.startsWith('/musings/');
   const isPrototypes = path === 'prototypes.html' || path === 'prototype-linkedin-posts.html';
 
@@ -325,6 +327,7 @@
     nav.innerHTML = [
       '<a href="/index.html#glimpses">Work</a>',
       '<a href="/approach.html"' + (current === 'approach' ? ' aria-current="page"' : '') + '>Approach</a>',
+      '<a href="/training/"' + (isTrainingOverview ? ' aria-current="page"' : isTrainingCourse ? ' aria-current="location"' : '') + '>Training</a>',
       '<a href="/musings/"' + (current === 'musings' ? ' aria-current="page"' : '') + '>Musings</a>',
       '<a href="/prototypes/"' + (current === 'prototypes' ? ' aria-current="page"' : '') + '>Prototypes</a>',
       '<a href="/about.html"' + (current === 'about' ? ' aria-current="page"' : '') + '>About</a>',
@@ -342,7 +345,7 @@
   document.querySelectorAll('.footer h5').forEach((h) => {
     if (h.textContent.trim().toLowerCase() !== 'explore') return;
     const ul = h.parentElement && h.parentElement.querySelector('ul');
-    if (ul) ul.innerHTML = '<li><a href="/index.html#glimpses">Work</a></li><li><a href="/approach.html">Approach</a></li><li><a href="/musings/">Musings</a></li><li><a href="/prototypes/">Prototypes</a></li><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li>';
+    if (ul) ul.innerHTML = '<li><a href="/index.html#glimpses">Work</a></li><li><a href="/approach.html">Approach</a></li><li><a href="/training/">Training</a></li><li><a href="/musings/">Musings</a></li><li><a href="/prototypes/">Prototypes</a></li><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li>';
   });
 
   if (isMusings) {
