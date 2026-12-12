@@ -43,6 +43,9 @@ def absolute_links(element):
     for el in element.xpath('.//*[@href]|.//*[@src]'):
         for attr in ("href", "src"):
             value = el.get(attr)
+            if attr == "href" and value in ("musings.html", "/musings.html"):
+                el.set(attr, "/musings/")
+                continue
             if value and not value.startswith(("/", "#", "http:", "https:", "mailto:", "data:")):
                 el.set(attr, "/" + value)
 
@@ -52,7 +55,7 @@ def nav(doc):
     node.set("id", "site-nav")
     node.set("class", "site-nav")
     node.set("aria-label", "Primary navigation")
-    for label, href in [("Work", "/index.html#glimpses"), ("Approach", "/approach.html"),
+    for label, href in [("Work", "/index.html#glimpses"), ("Workshop Approach", "/approach.html"), ("Training Delivery", "/training/"),
                         ("Musings", "/musings/"), ("Prototypes", "/prototypes/"),
                         ("About", "/about.html"), ("Contact", "/contact.html")]:
         a = etree.SubElement(node, "a", href=href)
@@ -127,6 +130,14 @@ for route in routes:
         item = routes[number-1]
         a = etree.SubElement(etree.SubElement(ul, "li"), "a", href="/musings/" + item["slug"] + "/")
         a.text = item["title"]
+    service = etree.SubElement(related, "p")
+    service.text = "Need help with a real team challenge? Explore "
+    a = etree.SubElement(service, "a", href="/approach.html")
+    a.text = "workshop design and facilitation"
+    a.tail = " or build your team's skills through "
+    a = etree.SubElement(service, "a", href="/training/")
+    a.text = "practical team training"
+    a.tail = "."
     a = etree.SubElement(related, "a", href="/contact.html")
     a.text = "Have a workshop problem to work through? Let's talk →"
     body.append(copy.deepcopy(index.find("body").find("footer")))
@@ -167,7 +178,8 @@ for route in routes:
     directory.mkdir(exist_ok=True)
     (directory / "index.html").write_text(serialize(doc))
 
-urls = [ORIGIN + path for path in ["/", "/about.html", "/approach.html", "/contact.html", "/musings/",
+urls = [ORIGIN + path for path in ["/", "/about.html", "/approach.html", "/training/",
+        "/training/human-centred-design/", "/training/facilitation-skills/", "/contact.html", "/musings/",
         "/prototypes/", "/prototypes/linkedin-conversation-engine/", "/prototypes/podcast/",
         "/prototypes/workshop-designer/", "/prototypes/the-meaning-layer/", "/principles-lab.html"]]
 urls += [ORIGIN + "/musings/" + route["slug"] + "/" for route in routes]
