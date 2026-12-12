@@ -1,2 +1,2 @@
-verified_sha=d3432ed9c4e56eaa240e0997e9418f862a765511
+verified_sha=941a06b8213d6b50adf91be846d9299618ae0840
 version=20260821problems4
